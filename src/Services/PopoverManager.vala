@@ -29,7 +29,7 @@ public class Wingpanel.Services.PopoverManager : Object {
         }
     }
 
-    // Oculus: _current_indicator is updated before anything that can re-enter (popdown, closed (), opened ()), and the
+    // Orbylis: _current_indicator is updated before anything that can re-enter (popdown, closed (), opened ()), and the
     // highlight is derived by each IndicatorEntry from current_indicator rather than being cleared here, so a missed or
     // re-entrant path can no longer leave an entry highlighted (elementary/wingpanel#748).
     private void change_indicator (Wingpanel.Widgets.IndicatorEntry? value) {

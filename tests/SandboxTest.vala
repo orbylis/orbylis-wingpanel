@@ -22,7 +22,7 @@ string[] globals_of (Wl.Display display, out Test.SecurityContextManager? manage
     return names;
 }
 
-// Without oculus_panel_attach_v1 the panel is raised over an indicator as soon as one of its own popovers takes the
+// Without orbylis_panel_attach_v1 the panel is raised over an indicator as soon as one of its own popovers takes the
 // keyboard, and the icon goes blank. No grant file names this app: the panel's developer override writes none
 void test_sandboxed_globals () {
     var display = new Wl.Display.connect (null);
@@ -59,8 +59,8 @@ void test_sandboxed_globals () {
     var names = globals_of (sandboxed, out none);
 
     // The connection really is a sandboxed one
-    assert_false ("oculus_desktop_shell_v1" in names);
-    assert_true ("oculus_panel_attach_v1" in names);
+    assert_false ("orbylis_desktop_shell_v1" in names);
+    assert_true ("orbylis_panel_attach_v1" in names);
 
     Posix.close (close_pipe[0]);
     Posix.close (close_pipe[1]);

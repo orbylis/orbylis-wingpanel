@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -9,8 +9,8 @@
  * open stays the panel's decision. See docs/adr/0054-sandboxed-panel-indicators.md.
  */
 public class Wingpanel.Child.ChildPanel : Granite.Bin {
-    private const string NAME = "com.oculusdesktop.PanelIndicators";
-    private const string PATH = "/com/oculusdesktop/PanelIndicators";
+    private const string NAME = "org.orbylis.PanelIndicators";
+    private const string PATH = "/org/orbylis/PanelIndicators";
     private const uint VERSION = 1;
 
     public Indicator indicator { get; construct; }

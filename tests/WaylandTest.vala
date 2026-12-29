@@ -44,7 +44,7 @@ void test_busy_compositor () {
     assert_cmpint64 (waited, CompareOperator.LT, Test.Stall.LIMIT_MS);
 
     spin_until (() => finished);
-    assert_true ("oculus_desktop_shell_v1" in globals);
+    assert_true ("orbylis_desktop_shell_v1" in globals);
 }
 
 // The longest the main loop stands still while a window is shown and gala does not answer for half a second

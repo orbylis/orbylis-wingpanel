@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema path="/io/elementary/desktop/wingpanel/" id="io.elementary.desktop.wingpanel" gettext-domain="wingpanel">
+  <schema path="/org/orbylis/desktop/wingpanel/" id="org.orbylis.desktop.wingpanel" gettext-domain="wingpanel">
     <key type="as" name="developer-indicators">
       <default>[]</default>
       <summary>Apps that may add an indicator without having been allowed in Software.</summary>
@@ -18,7 +18,7 @@
     </key>
   </schema>
 
-  <schema path="/io/elementary/panel/keybindings/" id="io.elementary.panel.keybindings">
+  <schema path="/org/orbylis/panel/keybindings/" id="org.orbylis.panel.keybindings">
     <key type="as" name="open-menu-notifications">
       <default><![CDATA[['<Super>N']]]></default>
       <summary>Open the notifications menu</summary>

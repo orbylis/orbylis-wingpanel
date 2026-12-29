@@ -565,7 +565,7 @@ void run_identity () throws Error {
 }
 
 void test_allows () {
-    var settings = new Settings ("io.elementary.desktop.wingpanel");
+    var settings = new Settings ("org.orbylis.desktop.wingpanel");
     var real = new Services.RemoteIndicatorAccess ();
     var allowed = false;
     var done = false;

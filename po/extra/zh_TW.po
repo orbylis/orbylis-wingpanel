@@ -30,7 +30,7 @@ msgstr "用來顯示各指示器和應用程式選單的頂端面板"
 #: data/wingpanel.metainfo.xml.in:11
 #, fuzzy
 msgid ""
-"The extensible top panel for Oculus Desktop. Wingpanel is an empty container "
+"The extensible top panel for Orbylis Desktop. Wingpanel is an empty container "
 "that accepts indicators as extensions, including the applications menu."
 msgstr ""
 "Pantheon 用的可擴展頂端面板。Wingpanel 本身是一個空白的容器，讓指示器與應用程"

@@ -30,7 +30,7 @@ msgstr "Bovenste paneel met de indicatoren en het applicatiemenu"
 #: data/wingpanel.metainfo.xml.in:11
 #, fuzzy
 msgid ""
-"The extensible top panel for Oculus Desktop. Wingpanel is an empty container "
+"The extensible top panel for Orbylis Desktop. Wingpanel is an empty container "
 "that accepts indicators as extensions, including the applications menu."
 msgstr ""
 "Het uitbreidbare toppaneel voor Pantheon. Wingpanel is een lege container "

@@ -31,8 +31,8 @@ public class Wingpanel.PanelWindow : Gtk.Window {
     private Widgets.Panel panel;
 
     private Services.WaylandRegistry? wayland_registry;
-    private OculusDesktop.Shell? desktop_shell;
-    private OculusDesktop.SurfaceExtras? surface_extras;
+    private OrbylisDesktop.Shell? desktop_shell;
+    private OrbylisDesktop.SurfaceExtras? surface_extras;
     private int panel_height = 0;
     private bool initialized_background_manager = false;
 
@@ -201,11 +201,11 @@ public class Wingpanel.PanelWindow : Gtk.Window {
     }
 
     private void registry_handle_global (Wl.Registry wl_registry, uint32 name, string @interface, uint32 version) {
-        if (desktop_shell != null || @interface != "oculus_desktop_shell_v1") {
+        if (desktop_shell != null || @interface != "orbylis_desktop_shell_v1") {
             return;
         }
 
-        desktop_shell = wl_registry.bind<OculusDesktop.Shell> (name, ref OculusDesktop.Shell.iface, uint32.min (version, 2));
+        desktop_shell = wl_registry.bind<OrbylisDesktop.Shell> (name, ref OrbylisDesktop.Shell.iface, uint32.min (version, 2));
         if (desktop_shell.get_version () < 2 || !(get_surface () is Gdk.Wayland.Surface)) {
             return;
         }

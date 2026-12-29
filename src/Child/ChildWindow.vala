@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -26,7 +26,7 @@ public class Wingpanel.Child.ChildWindow : Gtk.Window {
     public ChildPanel panel { get; construct; }
 
     private Services.WaylandRegistry? wayland_registry = null;
-    private OculusDesktop.PanelAttach? attach = null;
+    private OrbylisDesktop.PanelAttach? attach = null;
 
     public ChildWindow (ChildPanel panel) {
         Object (panel: panel);
@@ -176,11 +176,11 @@ public class Wingpanel.Child.ChildWindow : Gtk.Window {
     }
 
     private void registry_handle_global (Wl.Registry registry, uint32 name, string @interface, uint32 version) {
-        if (@interface != "oculus_panel_attach_v1") {
+        if (@interface != "orbylis_panel_attach_v1") {
             return;
         }
 
-        attach = registry.bind<OculusDesktop.PanelAttach> (name, ref OculusDesktop.PanelAttach.iface, 1);
+        attach = registry.bind<OrbylisDesktop.PanelAttach> (name, ref OrbylisDesktop.PanelAttach.iface, 1);
         var surface = get_surface () as Gdk.Wayland.Surface;
         if (surface != null && ((Gdk.Surface) surface).mapped) {
             attach_surface (surface);

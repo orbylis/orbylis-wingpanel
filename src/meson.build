@@ -28,7 +28,7 @@ wingpanel_deps = [
     gdk_wl_dep,
     posix_dep,
     wl_client_dep,
-    oculus_desktop_shell_dep
+    orbylis_desktop_shell_dep
 ]
 
 executable(meson.project_name(),

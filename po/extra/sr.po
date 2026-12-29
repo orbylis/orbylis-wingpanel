@@ -30,7 +30,7 @@ msgstr "Горњи панел који држи указиваче и избор
 
 #: data/wingpanel.metainfo.xml.in:11
 msgid ""
-"The extensible top panel for Oculus Desktop. Wingpanel is an empty container "
+"The extensible top panel for Orbylis Desktop. Wingpanel is an empty container "
 "that accepts indicators as extensions, including the applications menu."
 msgstr ""
 

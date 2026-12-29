@@ -26,7 +26,7 @@ namespace Wingpanel.Services {
         TRANSLUCENT_LIGHT
     }
 
-    [DBus (name = "com.oculusdesktop.gala.WingpanelInterface")]
+    [DBus (name = "org.orbylis.gala.WingpanelInterface")]
     public interface InterfaceBus : Object {
         public signal void state_changed (BackgroundState state, uint animation_duration);
 
@@ -37,8 +37,8 @@ namespace Wingpanel.Services {
     }
 
     public class BackgroundManager : Object {
-        private const string DBUS_NAME = "com.oculusdesktop.gala.WingpanelInterface";
-        private const string DBUS_PATH = "/com/oculusdesktop/gala/WingpanelInterface";
+        private const string DBUS_NAME = "org.orbylis.gala.WingpanelInterface";
+        private const string DBUS_PATH = "/org/orbylis/gala/WingpanelInterface";
 
         private static BackgroundManager? instance = null;
 
@@ -61,7 +61,7 @@ namespace Wingpanel.Services {
         }
 
         private BackgroundManager () {
-            var panel_settings = new GLib.Settings ("io.elementary.desktop.wingpanel");
+            var panel_settings = new GLib.Settings ("org.orbylis.desktop.wingpanel");
 
             Gtk.Settings.get_default ().notify["gtk-interface-color-scheme"].connect (() => state_updated ());
 

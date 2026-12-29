@@ -1,5 +1,5 @@
 project(
-    'com.oculusdesktop.wingpanel',
+    'org.orbylis.panel',
     'c', 'vala',
     version: '27.0',
     meson_version : '>= 0.58.0'

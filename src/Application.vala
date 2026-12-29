@@ -32,7 +32,7 @@ public class Wingpanel.Application : Gtk.Application {
 
     construct {
         flags = ApplicationFlags.HANDLES_COMMAND_LINE;
-        application_id = "com.oculusdesktop.wingpanel";
+        application_id = "org.orbylis.panel";
 
         add_main_option_entries (OPTIONS);
     }
@@ -72,7 +72,7 @@ public class Wingpanel.Application : Gtk.Application {
 
         add_action (toggle_indicator_action);
 
-        var keybinding_settings = new Settings ("io.elementary.panel.keybindings");
+        var keybinding_settings = new Settings ("org.orbylis.panel.keybindings");
         var helper = KeybindingHelper.get_default ();
 
         var open_notifications_action = new KeybindingHelper.NamedAction (

@@ -20,7 +20,7 @@ class Fake : Wingpanel.Indicator {
     public override void closed () {}
 }
 
-[DBus (name = "com.oculusdesktop.gala.WingpanelInterface")]
+[DBus (name = "org.orbylis.gala.WingpanelInterface")]
 class FakeInterface : Object {
     public signal void state_changed (Wingpanel.Services.BackgroundState state, uint animation_duration);
 
@@ -38,12 +38,12 @@ class FakeInterface : Object {
     }
 }
 
-[DBus (name = "com.oculusdesktop.gala.Afterimage")]
+[DBus (name = "org.orbylis.gala.Afterimage")]
 class FakeAfterimage : Object {
     public bool showing { get; set; default = true; }
 }
 
-[DBus (name = "com.oculusdesktop.gala")]
+[DBus (name = "org.orbylis.gala")]
 class FakeGala : Object {
     internal int[] actions = {};
 
@@ -111,15 +111,15 @@ void serve () {
                 Environment.get_variable ("DBUS_SESSION_BUS_ADDRESS"),
                 DBusConnectionFlags.AUTHENTICATION_CLIENT | DBusConnectionFlags.MESSAGE_BUS_CONNECTION
             );
-            services.register_object ("/com/oculusdesktop/gala/WingpanelInterface", background);
-            services.register_object ("/com/oculusdesktop/gala/Afterimage", afterimage);
-            services.register_object ("/com/oculusdesktop/gala", gala);
+            services.register_object ("/org/orbylis/gala/WingpanelInterface", background);
+            services.register_object ("/org/orbylis/gala/Afterimage", afterimage);
+            services.register_object ("/org/orbylis/gala", gala);
             services.register_object ("/org/gnome/Mutter/DisplayConfig", mutter);
         } catch (Error e) {
             error (e.message);
         }
-        own ("com.oculusdesktop.gala.Afterimage");
-        own ("com.oculusdesktop.gala");
+        own ("org.orbylis.gala.Afterimage");
+        own ("org.orbylis.gala");
         own ("org.gnome.Mutter.DisplayConfig");
         own ("org.freedesktop.portal.Desktop"); // so that GTK doesn't start the real portals
         ready.push ("ready");
@@ -229,8 +229,8 @@ void tear_down (void* fixture) {
     Log.set_always_fatal (fatal);
     window.destroy ();
 
-    own ("com.oculusdesktop.gala.WingpanelInterface", false);
-    var settings = new Settings ("io.elementary.desktop.wingpanel");
+    own ("org.orbylis.gala.WingpanelInterface", false);
+    var settings = new Settings ("org.orbylis.desktop.wingpanel");
     settings.reset ("use-transparency");
     settings.reset ("scroll-to-switch-workspaces");
     Gtk.Settings.get_default ().reset_property ("gtk-interface-color-scheme");
@@ -245,7 +245,7 @@ void tear_down (void* fixture) {
 
 // gala's panel interface appears, and the panel connects to it
 void with_gala () {
-    own ("com.oculusdesktop.gala.WingpanelInterface");
+    own ("org.orbylis.gala.WingpanelInterface");
     spin_until (() => background.panel_height >= 0);
 }
 
@@ -285,7 +285,7 @@ void test_transition_style () {
 
 void test_solid_theme () {
     with_gala ();
-    var theme = new Settings ("io.elementary.settings-daemon.interface");
+    var theme = new Settings ("org.orbylis.settings-daemon.interface");
     background.state_changed (MAXIMIZED, 0);
     spin_until (() => panel.has_css_class ("maximized"));
 
@@ -333,7 +333,7 @@ void test_background () {
     spin_until (() => panel.has_css_class ("color-dark"));
     assert_true (panel.has_css_class ("translucent"));
 
-    var settings = new Settings ("io.elementary.desktop.wingpanel");
+    var settings = new Settings ("org.orbylis.desktop.wingpanel");
     settings.set_boolean ("use-transparency", false);
     spin_until (() => panel.has_css_class ("maximized"));
     settings.set_boolean ("use-transparency", true);
@@ -379,7 +379,7 @@ void test_scroll () {
     spin (200);
     assert_cmpint (gala.actions.length, CompareOperator.EQ, 0);
 
-    new Settings ("io.elementary.desktop.wingpanel").set_boolean ("scroll-to-switch-workspaces", true);
+    new Settings ("org.orbylis.desktop.wingpanel").set_boolean ("scroll-to-switch-workspaces", true);
     Signal.emit_by_name (scroll, "scroll", 0.0, 0.6, out handled);
     Signal.emit_by_name (scroll, "scroll", 0.0, 0.2, out handled); // the same swipe
     spin_until (() => gala.actions.length == 1);
@@ -425,7 +425,7 @@ void test_gala_leaves () {
     with_gala ();
     background.state_changed (DARK, 0);
     spin_until (() => panel.has_css_class ("color-light"));
-    own ("com.oculusdesktop.gala.WingpanelInterface", false);
+    own ("org.orbylis.gala.WingpanelInterface", false);
     spin_until (() => panel.has_css_class ("maximized"));
 }
 

@@ -17,7 +17,7 @@ in_session "$plugin" "$program" "$@"
 mkdir "$WINGPANEL_GALA_SESSION/plugins"
 cp "$plugin" "$WINGPANEL_GALA_SESSION/plugins/libwingpanel-interface.so"
 start_gala bwrap --die-with-parent --dev-bind / / --bind "$WINGPANEL_GALA_SESSION/plugins" "$plugins"
-gdbus wait --session --timeout 20 com.oculusdesktop.gala.WingpanelInterface ||
+gdbus wait --session --timeout 20 org.orbylis.gala.WingpanelInterface ||
     { cat "$GALA_LOG"; echo "FAIL: the plugin did not load"; exit 1; }
 sleep 3
 GDK_BACKEND=wayland GSK_RENDERER=cairo "$program" "$@"

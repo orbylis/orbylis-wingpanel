@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<protocol name="oculus_desktop_shell_v1">
+<protocol name="orbylis_desktop_shell_v1">
   <copyright>
     SPDX-License-Identifier: GPL-3.0-or-later
-    SPDX-FileCopyrightText: 2026 Oculus Desktop
+    SPDX-FileCopyrightText: 2026 Orbylis Desktop
   </copyright>
 
-  <interface name="oculus_desktop_shell_v1" version="2">
+  <interface name="orbylis_desktop_shell_v1" version="2">
     <description summary="surfaces drawn on the desktop">
       Lets a shell client draw on the desktop itself: above the wallpaper and below every window.
       Downstream only.
@@ -14,7 +14,7 @@
     <request name="destroy" type="destructor"/>
 
     <!-- Opcode 1 was make_desktop, for an xdg_toplevel. Desktop surfaces are now layer surfaces
-         (oculus_surface_extras_v1.make_desktop). The slot stays so that the opcodes of the requests below do
+         (orbylis_surface_extras_v1.make_desktop). The slot stays so that the opcodes of the requests below do
          not change. -->
     <request name="removed_make_desktop">
       <description summary="removed, do not use">
@@ -37,12 +37,12 @@
         Gives access to the behavior that wlr-layer-shell does not cover, for a surface that has the
         zwlr_layer_surface_v1 role. Shell clients (the dock, panels) use it next to wlr-layer-shell.
       </description>
-      <arg name="id" type="new_id" interface="oculus_surface_extras_v1"/>
+      <arg name="id" type="new_id" interface="orbylis_surface_extras_v1"/>
       <arg name="surface" type="object" interface="wl_surface"/>
     </request>
   </interface>
 
-  <interface name="oculus_surface_extras_v1" version="2">
+  <interface name="orbylis_surface_extras_v1" version="2">
     <description summary="shell behavior of a layer surface"/>
     <request name="destroy" type="destructor"/>
 
@@ -109,9 +109,9 @@
     </request>
   </interface>
 
-  <interface name="oculus_panel_attach_v1" version="1">
+  <interface name="orbylis_panel_attach_v1" version="1">
     <description summary="surfaces that belong to the top panel">
-      A global of its own, not a request of oculus_desktop_shell_v1, so that a sandboxed client can be granted this
+      A global of its own, not a request of orbylis_desktop_shell_v1, so that a sandboxed client can be granted this
       and nothing else (X-KDE-Wayland-Interfaces).
     </description>
 

@@ -1,10 +1,10 @@
-[DBus (name = "com.oculusdesktop.gala")]
+[DBus (name = "org.orbylis.gala")]
 public interface Wingpanel.Services.WMDBus : GLib.Object {
     private static WMDBus? instance = null;
     public static async void switch_workspace (bool backwards) {
         if (instance == null) {
             try {
-                instance = yield Bus.get_proxy (BusType.SESSION, "com.oculusdesktop.gala", "/com/oculusdesktop/gala");
+                instance = yield Bus.get_proxy (BusType.SESSION, "org.orbylis.gala", "/org/orbylis/gala");
             } catch (Error e) {
                 warning ("Failed to get gala dbus: %s", e.message);
                 return;

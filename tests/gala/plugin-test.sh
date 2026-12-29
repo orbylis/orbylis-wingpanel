@@ -47,8 +47,8 @@ gsettings set org.gnome.desktop.background picture-options zoom
 wallpaper black
 start_gala bwrap --die-with-parent --dev-bind / / --bind "$work/plugins" "$plugins"
 
-name=com.oculusdesktop.gala.WingpanelInterface
-path=/com/oculusdesktop/gala/WingpanelInterface
+name=org.orbylis.gala.WingpanelInterface
+path=/org/orbylis/gala/WingpanelInterface
 gdbus wait --session --timeout 20 $name || { cat "$GALA_LOG"; echo "FAIL: the plugin did not load"; exit 1; }
 gdbus monitor --session --dest $name >"$work/signals" &
 sleep 3

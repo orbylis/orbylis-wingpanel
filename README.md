@@ -1,5 +1,5 @@
 # Wingpanel
-The extensible top panel for Oculus Desktop. Wingpanel is an empty container that accepts indicators as extensions, including the applications menu. Individual indicators are hosted in their own `oculus-panel-*` repositories under [oculus-desktop](https://github.com/oculus-desktop).
+The extensible top panel for Orbylis Desktop. Wingpanel is an empty container that accepts indicators as extensions, including the applications menu. Individual indicators are hosted in their own `orbylis-panel-*` repositories under [orbylis-desktop](https://github.com/orbylis).
 
 Based on upstream work by elementary, Inc. ([elementary/wingpanel](https://github.com/elementary/wingpanel)).
 
@@ -22,7 +22,7 @@ Run `meson` to configure the build environment and then `ninja` to build
     cd build
     ninja
 
-To install, use `ninja install` then execute with `com.oculusdesktop.wingpanel`
+To install, use `ninja install` then execute with `org.orbylis.panel`
 
     sudo ninja install
-    com.oculusdesktop.wingpanel
+    org.orbylis.panel

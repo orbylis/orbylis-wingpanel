@@ -30,7 +30,7 @@ msgstr "לוח עליון שמציג את ההתראות ואת תפריט הי�
 #: data/wingpanel.metainfo.xml.in:11
 #, fuzzy
 msgid ""
-"The extensible top panel for Oculus Desktop. Wingpanel is an empty container "
+"The extensible top panel for Orbylis Desktop. Wingpanel is an empty container "
 "that accepts indicators as extensions, including the applications menu."
 msgstr ""
 "הלוח הגמיש העליון ל־Pantheon.‏ Wingpanel הוא מכל ריק שמקבל מחוונים כהרחבות, "

@@ -18,7 +18,7 @@
  */
 
 public class Wingpanel.Widgets.Panel : Granite.Bin {
-    private static Settings panel_settings = new Settings ("io.elementary.desktop.wingpanel");
+    private static Settings panel_settings = new Settings ("org.orbylis.desktop.wingpanel");
 
     public Services.PopoverManager popover_manager { get; construct; }
 
@@ -315,7 +315,7 @@ public class Wingpanel.Widgets.Panel : Granite.Bin {
 
     private static bool center_indicators_filter_func (Object item) requires (item is IndicatorEntry) {
         unowned var code_name = ((IndicatorEntry) item).base_indicator.code_name;
-        // Oculus: the weather sits right of the clock; sorting by name keeps it there
+        // Orbylis: the weather sits right of the clock; sorting by name keeps it there
         return code_name == Indicator.DATETIME || code_name == "weather";
     }
 

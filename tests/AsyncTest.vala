@@ -18,7 +18,7 @@ class Fake : Wingpanel.Indicator {
     public override void closed () {}
 }
 
-[DBus (name = "com.oculusdesktop.gala.WingpanelInterface")]
+[DBus (name = "org.orbylis.gala.WingpanelInterface")]
 class FakeInterface : Object {
     public signal void state_changed (Wingpanel.Services.BackgroundState state, uint animation_duration);
 
@@ -36,7 +36,7 @@ class FakeInterface : Object {
     }
 }
 
-[DBus (name = "com.oculusdesktop.gala.Afterimage")]
+[DBus (name = "org.orbylis.gala.Afterimage")]
 class FakeAfterimage : Object {
     public bool showing { get; set; default = true; }
 }
@@ -94,7 +94,7 @@ class FakeShell : Object {
     }
 }
 
-const string INTERFACE_NAME = "com.oculusdesktop.gala.WingpanelInterface";
+const string INTERFACE_NAME = "org.orbylis.gala.WingpanelInterface";
 
 FakeInterface background;
 FakeAfterimage afterimage;
@@ -128,14 +128,14 @@ void serve () {
                 Environment.get_variable ("DBUS_SESSION_BUS_ADDRESS"),
                 DBusConnectionFlags.AUTHENTICATION_CLIENT | DBusConnectionFlags.MESSAGE_BUS_CONNECTION
             );
-            services.register_object ("/com/oculusdesktop/gala/WingpanelInterface", background);
-            services.register_object ("/com/oculusdesktop/gala/Afterimage", afterimage);
+            services.register_object ("/org/orbylis/gala/WingpanelInterface", background);
+            services.register_object ("/org/orbylis/gala/Afterimage", afterimage);
             services.register_object ("/org/gnome/Mutter/DisplayConfig", mutter);
             services.register_object ("/org/gnome/Shell", shell);
         } catch (Error e) {
             error (e.message);
         }
-        own ("com.oculusdesktop.gala.Afterimage");
+        own ("org.orbylis.gala.Afterimage");
         own ("org.gnome.Mutter.DisplayConfig");
         own ("org.gnome.Shell");
         own ("org.freedesktop.portal.Desktop"); // so that GTK doesn't start the real portals
@@ -181,7 +181,7 @@ string held () {
 }
 
 void test_keybindings () {
-    var settings = new Settings ("io.elementary.panel.keybindings");
+    var settings = new Settings ("org.orbylis.panel.keybindings");
     busy (300);
     var stall = new Test.Stall ();
     unowned var helper = Wingpanel.KeybindingHelper.get_default ();

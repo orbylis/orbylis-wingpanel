@@ -45,7 +45,7 @@ class FakeShell : Object {
     }
 }
 
-[DBus (name = "com.oculusdesktop.gala")]
+[DBus (name = "org.orbylis.gala")]
 class FakeGala : Object {
     internal int[] actions = {};
 
@@ -68,8 +68,8 @@ void serve () {
         try {
             var bus = Bus.get_sync (BusType.SESSION);
             bus.register_object ("/org/gnome/Shell", shell);
-            bus.register_object ("/com/oculusdesktop/gala", gala);
-            foreach (var name in new string[] { "org.gnome.Shell", "com.oculusdesktop.gala" }) {
+            bus.register_object ("/org/orbylis/gala", gala);
+            foreach (var name in new string[] { "org.gnome.Shell", "org.orbylis.gala" }) {
                 bus.call_sync ("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "RequestName",
                                new Variant ("(su)", name, 0), null, DBusCallFlags.NONE, -1);
             }
@@ -128,7 +128,7 @@ void tear_down (void* fixture) {
     foreach (unowned var window in Gtk.Window.list_toplevels ()) {
         ((Gtk.Window) window).destroy ();
     }
-    new Settings ("io.elementary.panel.keybindings").reset ("open-menu-notifications");
+    new Settings ("org.orbylis.panel.keybindings").reset ("open-menu-notifications");
 }
 
 void test_loading () {
@@ -419,7 +419,7 @@ void test_menu_item () {
 
 void test_keybindings () {
     var helper = Wingpanel.KeybindingHelper.get_default ();
-    var settings = new Settings ("io.elementary.panel.keybindings");
+    var settings = new Settings ("org.orbylis.panel.keybindings");
     var action = new Wingpanel.KeybindingHelper.SignalAction ();
     var activations = 0;
     action.activated.connect (() => activations++);

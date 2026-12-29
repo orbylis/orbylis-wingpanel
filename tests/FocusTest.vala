@@ -3,7 +3,7 @@
 // gala/focus-test.sh). The panel asks without waiting, so gala may hand the panel the keyboard before it is asked to
 // remember who had it.
 
-[DBus (name = "com.oculusdesktop.gala.WingpanelInterface")]
+[DBus (name = "org.orbylis.gala.WingpanelInterface")]
 interface Plugin : Object {
     public abstract async void initialize (int panel_height) throws GLib.Error;
     public abstract async void remember_focused_window () throws GLib.Error;
@@ -160,7 +160,7 @@ int main (string[] args) {
 
     var ready = false;
     Bus.get_proxy.begin<Plugin> (
-        BusType.SESSION, "com.oculusdesktop.gala.WingpanelInterface", "/com/oculusdesktop/gala/WingpanelInterface",
+        BusType.SESSION, "org.orbylis.gala.WingpanelInterface", "/org/orbylis/gala/WingpanelInterface",
         DBusProxyFlags.NONE, null, (object, result) => {
             try {
                 plugin = Bus.get_proxy.end<Plugin> (result);

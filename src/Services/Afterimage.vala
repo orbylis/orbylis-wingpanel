@@ -1,11 +1,11 @@
 /*
- * Oculus Desktop downstream. Straight after the login screen, gala shows the greeter's last frame over the desktop while
- * the shell starts (oculus-afterimage). The indicators the login screen had are already in that frame, so they appear
+ * Orbylis Desktop downstream. Straight after the login screen, gala shows the greeter's last frame over the desktop while
+ * the shell starts (orbylis-afterimage). The indicators the login screen had are already in that frame, so they appear
  * at once under it; the others slide in when the frame has gone.
  */
 public class Wingpanel.Services.Afterimage : GLib.Object {
-    private const string NAME = "com.oculusdesktop.gala.Afterimage";
-    private const string PATH = "/com/oculusdesktop/gala/Afterimage";
+    private const string NAME = "org.orbylis.gala.Afterimage";
+    private const string PATH = "/org/orbylis/gala/Afterimage";
 
     private static Afterimage? instance;
 

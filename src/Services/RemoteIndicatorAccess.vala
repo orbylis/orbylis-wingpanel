@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -7,8 +7,8 @@
  * Who is calling the panel indicator service, and whether they may.
  */
 public class Wingpanel.Services.RemoteIndicatorAccess : Object {
-    /** The one program that registers indicators on behalf of others (oculus-panel-omarchy) */
-    public const string BROKER_NAME = "com.oculusdesktop.PanelPlugins";
+    /** The one program that registers indicators on behalf of others (orbylis-panel-omarchy) */
+    public const string BROKER_NAME = "org.orbylis.PanelPlugins";
 
     public string proc_root { get; construct; default = "/proc"; }
 
@@ -70,7 +70,7 @@ public class Wingpanel.Services.RemoteIndicatorAccess : Object {
 
     /** Whether the person allowed this app an indicator, which they do in Software */
     public virtual async bool allows (string app_id) {
-        var developer = new Settings ("io.elementary.desktop.wingpanel").get_strv ("developer-indicators");
+        var developer = new Settings ("org.orbylis.desktop.wingpanel").get_strv ("developer-indicators");
         if (app_id in developer) {
             return true;
         }
@@ -78,7 +78,7 @@ public class Wingpanel.Services.RemoteIndicatorAccess : Object {
         try {
             var bus = yield Bus.get (BusType.SYSTEM);
             var reply = yield bus.call (
-                "com.oculusdesktop.AppServices", "/com/oculusdesktop/AppServices", "com.oculusdesktop.AppServices",
+                "org.orbylis.AppServices", "/org/orbylis/AppServices", "org.orbylis.AppServices",
                 "CheckPanelIndicator", new Variant ("(s)", app_id), new VariantType ("(b)"), DBusCallFlags.NONE, -1
             );
             bool allowed;

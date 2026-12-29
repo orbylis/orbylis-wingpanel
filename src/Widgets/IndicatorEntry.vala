@@ -1,7 +1,7 @@
 /*
  * Copyright 2011-2020 elementary, Inc. (https://elementary.io)
  *
- * Oculus Desktop downstream: skip popovers for indicators without a popover widget (see the comments below).
+ * Orbylis Desktop downstream: skip popovers for indicators without a popover widget (see the comments below).
  * Removal condition: Wingpanel itself ignores presses on indicators whose get_widget () is null.
  *
  * This program is free software; you can redistribute it and/or
@@ -118,7 +118,7 @@ public class Wingpanel.Widgets.IndicatorEntry : Granite.Bin {
             connect_remote ((Services.RemoteIndicator) base_indicator);
         }
 
-        // Oculus: the highlight is derived from the popover manager's state by every entry, instead of the manager
+        // Orbylis: the highlight is derived from the popover manager's state by every entry, instead of the manager
         // clearing it on the previous entry only (elementary/wingpanel#748). Only CHECKED is touched, never the
         // flags GTK manages itself (hover, focus).
         popover_manager.notify["current-indicator"].connect (update_checked);
@@ -134,7 +134,7 @@ public class Wingpanel.Widgets.IndicatorEntry : Granite.Bin {
         add_controller (gesture_controller);
 
         gesture_controller.pressed.connect ((_gesture_controller, n_press, x, y) => {
-            // Oculus: an indicator without a popover widget (the StatusNotifierItem tray) handles its own clicks;
+            // Orbylis: an indicator without a popover widget (the StatusNotifierItem tray) handles its own clicks;
             // opening a popover for it would show an empty one.
             if (indicator_widget == null) {
                 return;

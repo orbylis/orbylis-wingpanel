@@ -1,11 +1,11 @@
 /*
  * SPDX-License-Identifier: GPL-2.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 /** Whether the desktop theme paints the panel itself: Tokyo does, where the others leave it to what is behind it. */
 public class Wingpanel.Services.ThemeWatcher : Object {
-    private const string SCHEMA = "io.elementary.settings-daemon.interface";
+    private const string SCHEMA = "org.orbylis.settings-daemon.interface";
 
     public signal void changed ();
 
@@ -14,7 +14,7 @@ public class Wingpanel.Services.ThemeWatcher : Object {
     private Settings? settings = null;
 
     construct {
-        // A desktop without Oculus' settings daemon has no theme
+        // A desktop without Orbylis' settings daemon has no theme
         var schema = SettingsSchemaSource.get_default ().lookup (SCHEMA, true);
         if (schema == null || !schema.has_key ("theme")) {
             return;

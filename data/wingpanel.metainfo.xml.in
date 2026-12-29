@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2015–2021 elementary, Inc. <contact@elementary.io> -->
 <component>
-  <id>com.oculusdesktop.wingpanel</id>
+  <id>org.orbylis.panel</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0+</project_license>
 
   <name>Wingpanel</name>
   <summary>Top panel that holds indicators and the applications menu</summary>
   <description>
-    <p>The extensible top panel for Oculus Desktop. Wingpanel is an empty container that accepts indicators as extensions, including the applications menu.</p>
+    <p>The extensible top panel for Orbylis Desktop. Wingpanel is an empty container that accepts indicators as extensions, including the applications menu.</p>
     <p>Based on upstream work by elementary, Inc.</p>
   </description>
   <compulsory_for_desktop>Pantheon</compulsory_for_desktop>
 
 
   <provides>
-    <binary>com.oculusdesktop.wingpanel</binary>
+    <binary>org.orbylis.panel</binary>
   </provides>
 
 
-  <url type="homepage">https://oculusdesktop.com/</url>
-  <url type="bugtracker">https://github.com/oculus-desktop/os-image/issues</url>
-  <url type="help">https://oculusdesktop.com/help</url>
+  <url type="homepage">https://orbylis.org/</url>
+  <url type="bugtracker">https://github.com/orbylis/issues/issues</url>
+  <url type="help">https://orbylis.org/help</url>
 
-  <developer id="com.oculusdesktop">
-    <name>Oculus Desktop Project</name>
+  <developer id="org.orbylis">
+    <name>Orbylis Desktop Project</name>
   </developer>
-  <project_group>Oculus Desktop</project_group>
+  <project_group>Orbylis Desktop</project_group>
 
   <releases>
     <release version="27.0" date="2026-12-05" urgency="medium">
       <description>
-        <p>Part of Oculus Desktop 27.0.</p>
+        <p>Part of Orbylis Desktop 27.0.</p>
       </description>
     </release>
 

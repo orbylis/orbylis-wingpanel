@@ -1,19 +1,19 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /**
- * com.oculusdesktop.PanelIndicators: how another process puts an indicator in the panel.
+ * org.orbylis.PanelIndicators: how another process puts an indicator in the panel.
  *
  * A caller registers, says how wide it is and whether it shows, and is told where its slot is (Slot) and when its
  * popover is to open and close (Open, Close). The signals go to the registration's owner alone. A registration belongs
  * to the connection that made it and goes when that does.
  */
-[DBus (name = "com.oculusdesktop.PanelIndicators")]
+[DBus (name = "org.orbylis.PanelIndicators")]
 public class Wingpanel.Services.RemoteIndicatorService : Object {
-    public const string NAME = "com.oculusdesktop.PanelIndicators";
-    public const string PATH = "/com/oculusdesktop/PanelIndicators";
+    public const string NAME = "org.orbylis.PanelIndicators";
+    public const string PATH = "/org/orbylis/PanelIndicators";
     public const uint VERSION = 1;
 
     private const uint PER_APP = 4;
@@ -58,8 +58,8 @@ public class Wingpanel.Services.RemoteIndicatorService : Object {
         try {
             system_bus = yield Bus.get (BusType.SYSTEM);
             access_subscription = system_bus.signal_subscribe (
-                "com.oculusdesktop.AppServices", "com.oculusdesktop.AppServices", "ApprovalsChanged",
-                "/com/oculusdesktop/AppServices", null, DBusSignalFlags.NONE, () => check_access.begin ()
+                "org.orbylis.AppServices", "org.orbylis.AppServices", "ApprovalsChanged",
+                "/org/orbylis/AppServices", null, DBusSignalFlags.NONE, () => check_access.begin ()
             );
         } catch (IOError e) {
             debug ("No App Services to watch: %s", e.message);

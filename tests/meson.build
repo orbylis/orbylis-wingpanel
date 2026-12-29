@@ -20,7 +20,7 @@ test_plugin = custom_target('plugin',
 )
 
 test_schemas = custom_target('test-schemas',
-    input: '../schemas/io.elementary.desktop.wingpanel.gschema.xml',
+    input: '../schemas/org.orbylis.desktop.wingpanel.gschema.xml',
     output: 'gschemas.compiled',
     # The panel's own schema, and the theme key that belongs to the settings daemon
     command: [
@@ -79,7 +79,7 @@ if bash.found()
                 # gtk4-layer-shell has to be linked before libwayland-client
                 dependencies: [
                     gtk_layer_shell_dep, libwingpanel_lib_dep, gtk_dep, gdk_wl_dep, granite_dep, posix_dep,
-                    wl_client_dep, oculus_desktop_shell_dep, config_vapi
+                    wl_client_dep, orbylis_desktop_shell_dep, config_vapi
                 ],
                 include_directories: include_directories('.'),
                 build_by_default: false
@@ -259,7 +259,7 @@ window_tests = executable('test-window',
     # gtk4-layer-shell has to be linked before libwayland-client
     dependencies: [
         gtk_layer_shell_dep, libwingpanel_lib_dep, gtk_dep, gdk_wl_dep, granite_dep, posix_dep,
-        wl_client_dep, oculus_desktop_shell_dep, config_vapi
+        wl_client_dep, orbylis_desktop_shell_dep, config_vapi
     ],
     include_directories: include_directories('.'),
     build_by_default: false
