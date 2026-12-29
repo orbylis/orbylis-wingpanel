@@ -75,14 +75,14 @@ export LANG=C.UTF-8 NO_AT_BRIDGE=1 GTK_A11Y=none GSK_RENDERER=cairo GSETTINGS_BA
 export XDG_RUNTIME_DIR="$(mktemp -d)"
 xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- meson test -C %{_vpath_builddir} --print-errorlogs --timeout-multiplier 3
 
-%files -f org.orbylis.wingpanel.lang
+%files -f org.orbylis.panel.lang
 %license COPYING
-%{_bindir}/com.oculusdesktop.wingpanel
+%{_bindir}/org.orbylis.panel
 %{_libdir}/libwingpanel-9.so.0
-%{_datadir}/applications/org.orbylis.wingpanel.desktop
+%{_datadir}/applications/org.orbylis.panel.desktop
 %{_datadir}/glib-2.0/schemas/org.orbylis.desktop.wingpanel.gschema.xml
-%{_datadir}/icons/hicolor/scalable/apps/org.orbylis.wingpanel.svg
-%{_metainfodir}/org.orbylis.wingpanel.metainfo.xml
+%{_datadir}/icons/hicolor/scalable/apps/org.orbylis.panel.svg
+%{_metainfodir}/org.orbylis.panel.metainfo.xml
 
 %files gala
 %{_libdir}/gala/plugins/libwingpanel-interface.so
