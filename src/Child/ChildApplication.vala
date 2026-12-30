@@ -21,7 +21,7 @@ public class Wingpanel.Child.ChildApplication : Gtk.Application {
             // The app itself may hold the name of its ID
             flags: ApplicationFlags.NON_UNIQUE,
             // Where the panel's style sheet is
-            resource_base_path: "/org/orbylis/wingpanel"
+            resource_base_path: "/org/orbylis/panel"
         );
 
         add_main_option (OPTION, 0, NONE, FILENAME, "Show one indicator module in the panel", "PATH");

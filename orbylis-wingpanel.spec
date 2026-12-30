@@ -1,12 +1,15 @@
 
-Name:           orbylis-wingpanel
+# The repository, which the source archive is named after
+%global repo orbylis-wingpanel
+
+Name:           orbylis-panel
 Version:        27.0
 Release:        %autorelease -b 25
 Summary:        Panel at the top of the screen
 License:        GPL-3.0-or-later AND GPL-2.0-or-later
 URL:            https://github.com/orbylis/orbylis-wingpanel
 # This spec lives in the source repository; the archive is "git archive" of the released commit
-Source0:        %{name}-%{version}.tar.gz
+Source0:        %{repo}-%{version}.tar.gz
 
 BuildRequires:  meson
 BuildRequires:  xorg-x11-server-Xvfb
@@ -24,7 +27,7 @@ BuildRequires:  pkgconfig(gio-2.0)
 BuildRequires:  pkgconfig(gio-unix-2.0)
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gmodule-2.0)
-BuildRequires:  pkgconfig(granite-7)
+BuildRequires:  pkgconfig(granite-9)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(gtk4-wayland)
 BuildRequires:  pkgconfig(gtk4-layer-shell-0)
@@ -38,6 +41,11 @@ BuildRequires:  pkgconfig(mutter-clutter-51)
 Requires:       orbylis-gala >= 27.0-21
 Requires:       %{name}-gala%{?_isa} = %{version}-%{release}
 
+# Renamed from orbylis-wingpanel
+Provides:       orbylis-wingpanel = %{version}-%{release}
+Provides:       orbylis-wingpanel%{?_isa} = %{version}-%{release}
+Obsoletes:      orbylis-wingpanel < 27.0-100
+
 %description
 The panel of Orbylis Desktop and the library its indicators are built on.
 
@@ -48,6 +56,11 @@ now maintained by Orbylis Desktop.
 Summary:        Gala plugin of %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 
+# Renamed from orbylis-wingpanel-gala
+Provides:       orbylis-wingpanel-gala = %{version}-%{release}
+Provides:       orbylis-wingpanel-gala%{?_isa} = %{version}-%{release}
+Obsoletes:      orbylis-wingpanel-gala < 27.0-100
+
 %description gala
 The gala plugin that the panel asks about the desktop behind it.
 
@@ -55,11 +68,16 @@ The gala plugin that the panel asks about the desktop behind it.
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 
+# Renamed from orbylis-wingpanel-devel
+Provides:       orbylis-wingpanel-devel = %{version}-%{release}
+Provides:       orbylis-wingpanel-devel%{?_isa} = %{version}-%{release}
+Obsoletes:      orbylis-wingpanel-devel < 27.0-100
+
 %description devel
 Headers, bindings and pkg-config file of %{name}.
 
 %prep
-%autosetup
+%autosetup -n %{repo}-%{version}
 
 %build
 %meson -Dexample=false
@@ -67,6 +85,7 @@ Headers, bindings and pkg-config file of %{name}.
 
 %install
 %meson_install
+# The command people's saved shortcuts may still name
 %find_lang org.orbylis.panel
 
 %check
@@ -78,7 +97,7 @@ xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- meson test -C %{_vpat
 %files -f org.orbylis.panel.lang
 %license COPYING
 %{_bindir}/org.orbylis.panel
-%{_libdir}/libwingpanel-9.so.0
+%{_libdir}/liborbylispanel.so.27.0
 %{_datadir}/applications/org.orbylis.panel.desktop
 %{_datadir}/glib-2.0/schemas/org.orbylis.desktop.wingpanel.gschema.xml
 %{_datadir}/icons/hicolor/scalable/apps/org.orbylis.panel.svg
@@ -88,11 +107,11 @@ xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- meson test -C %{_vpat
 %{_libdir}/gala/plugins/libwingpanel-interface.so
 
 %files devel
-%{_includedir}/wingpanel-9/
-%{_libdir}/libwingpanel-9.so
-%{_libdir}/pkgconfig/wingpanel-9.pc
-%{_datadir}/vala/vapi/wingpanel-9.deps
-%{_datadir}/vala/vapi/wingpanel-9.vapi
+%{_includedir}/orbylispanel/
+%{_libdir}/liborbylispanel.so
+%{_libdir}/pkgconfig/orbylispanel.pc
+%{_datadir}/vala/vapi/orbylispanel.deps
+%{_datadir}/vala/vapi/orbylispanel.vapi
 
 %changelog
 %autochangelog
