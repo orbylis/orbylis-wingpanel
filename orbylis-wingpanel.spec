@@ -1,6 +1,4 @@
 
-# The repository, which the source archive is named after
-%global repo orbylis-wingpanel
 
 Name:           orbylis-panel
 Version:        27.0
@@ -9,7 +7,7 @@ Summary:        Panel at the top of the screen
 License:        GPL-3.0-or-later AND GPL-2.0-or-later
 URL:            https://github.com/orbylis/orbylis-wingpanel
 # This spec lives in the source repository; the archive is "git archive" of the released commit
-Source0:        %{repo}-%{version}.tar.gz
+Source0:        %{name}-%{version}.tar.gz
 
 BuildRequires:  meson
 BuildRequires:  xorg-x11-server-Xvfb
@@ -77,7 +75,7 @@ Obsoletes:      orbylis-wingpanel-devel < 27.0-100
 Headers, bindings and pkg-config file of %{name}.
 
 %prep
-%autosetup -n %{repo}-%{version}
+%autosetup -n %{name}-%{version}
 
 %build
 %meson -Dexample=false
