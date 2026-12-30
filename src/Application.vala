@@ -57,9 +57,6 @@ public class Wingpanel.Application : Gtk.Application {
     }
 
     protected override void startup () {
-        // Where the style sheet and the indicators' icons are; not the folder the application ID would give. It can
-        // only be set once the application is built, and GTK reads it as it starts.
-        set_resource_base_path ("/org/orbylis/wingpanel");
         base.startup ();
 
         Granite.init ();
