@@ -29,6 +29,8 @@ libwingpanel_lib = library(
     config_header,
     dependencies: [libwingpanel_deps, config_vapi],
     vala_header: 'orbylispanel.h',
+    # The API reference reads its descriptions from the installed vapi
+    vala_args: ['--vapi-comments'],
     soversion: '27.0',
     version: '27.0',
     install: true,

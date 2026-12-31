@@ -7,6 +7,12 @@
  * The type of the server displaying the indicator.
  */
 public enum Wingpanel.ServerType {
+    /**
+     * A signed-in user's desktop session.
+     */
     SESSION,
+    /**
+     * The login screen.
+     */
     GREETER;
 }

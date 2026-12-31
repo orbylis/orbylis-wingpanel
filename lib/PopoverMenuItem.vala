@@ -32,8 +32,16 @@ public class Wingpanel.PopoverMenuItem : Gtk.Button {
         set_css_name ("modelbutton");
     }
 
+    /**
+     * Creates an empty PopoverMenuItem.
+     */
     public PopoverMenuItem () {}
 
+    /**
+     * Creates a PopoverMenuItem with a label.
+     *
+     * @param text the label
+     */
     public PopoverMenuItem.with_text (string text) {
         Object (text: text);
     }

@@ -5,6 +5,9 @@
  * Authored by: Leonhard Kargl <leo.kargl@proton.me>
  */
 
+/**
+ * Grabs global keyboard shortcuts for indicators and shows on-screen displays, through the shell.
+ */
 public class Wingpanel.KeybindingHelper : Object {
     private static Once<KeybindingHelper> instance;
 
@@ -14,6 +17,9 @@ public class Wingpanel.KeybindingHelper : Object {
     // Asked for before the shell's proxy was there
     private HashTable<string, Variant>? pending_osd = null;
 
+    /**
+     * Returns the shared KeybindingHelper, creating it on the first call.
+     */
     public static unowned KeybindingHelper get_default () {
         return instance.once (() => new KeybindingHelper ());
     }
@@ -42,6 +48,13 @@ public class Wingpanel.KeybindingHelper : Object {
         }
     }
 
+    /**
+     * Grabs the shortcuts listed in a setting, and grabs them again when the setting changes.
+     *
+     * @param name a key of settings that holds an array of accelerator strings
+     * @param settings the settings that have that key
+     * @param action what to do when one of the shortcuts is pressed
+     */
     public void add_keybinding (string name, Settings settings, KeybindingAction action) {
         var binding = new Keybinding (name, settings, action);
         keybindings.add (binding);
@@ -51,6 +64,11 @@ public class Wingpanel.KeybindingHelper : Object {
         }
     }
 
+    /**
+     * Asks the shell to show an on-screen display. If the shell cannot be reached yet, the latest request is sent once it can.
+     *
+     * @param parameters passed unchanged to the ShowOSD method of org.gnome.Shell
+     */
     public void show_osd (HashTable<string, Variant> parameters) {
         if (shell_key_grabber == null) {
             pending_osd = parameters;
@@ -68,11 +86,30 @@ public class Wingpanel.KeybindingHelper : Object {
         }
     }
 
+    /**
+     * A keybinding action that activates a widget action.
+     */
     public class NamedAction : Object, KeybindingAction {
+        /**
+         * The widget the action is activated on.
+         */
         public Gtk.Widget widget { get; construct; }
+        /**
+         * The name of the widget action, such as "group.action".
+         */
         public string name { get; construct; }
+        /**
+         * The parameter given to the action, or null.
+         */
         public Variant? target { get; construct; }
 
+        /**
+         * Creates a new NamedAction.
+         *
+         * @param widget the widget to activate the action on
+         * @param name the name of the action
+         * @param target the parameter for the action, or null
+         */
         public NamedAction (Gtk.Widget widget, string name, Variant? target = null) {
             Object (widget: widget, name: name, target: target);
         }
@@ -82,7 +119,13 @@ public class Wingpanel.KeybindingHelper : Object {
         }
     }
 
+    /**
+     * A keybinding action that emits a signal.
+     */
     public class SignalAction : Object, KeybindingAction {
+        /**
+         * Emitted when the shortcut is pressed.
+         */
         public signal void activated ();
 
         internal void activate () {
@@ -90,6 +133,10 @@ public class Wingpanel.KeybindingHelper : Object {
         }
     }
 
+    /**
+     * What a shortcut does when pressed: see {@link Wingpanel.KeybindingHelper.NamedAction} and
+     * {@link Wingpanel.KeybindingHelper.SignalAction}.
+     */
     public interface KeybindingAction : Object {
         internal abstract void activate ();
     }

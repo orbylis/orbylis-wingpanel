@@ -17,16 +17,52 @@
  * Boston, MA 02110-1301 USA.
  */
 
+/**
+ * The base class of a panel indicator: an item in the panel with an optional popover.
+ *
+ * An indicator is a module in the panel's indicator folder that exports a get_indicator () function, which is given the
+ * module and the {@link Wingpanel.ServerType} and returns the indicator, or null to show none.
+ */
 public abstract class Wingpanel.Indicator : GLib.Object {
+    /**
+     * The code_name of the the applications menu indicator.
+     */
     public const string APP_LAUNCHER = "app-launcher";
+    /**
+     * The code_name of the the date and time indicator.
+     */
     public const string DATETIME = "datetime";
+    /**
+     * The code_name of the network indicator.
+     */
     public const string NETWORK = "network";
+    /**
+     * The code_name of the notifications indicator.
+     */
     public const string MESSAGES = "messages";
+    /**
+     * The code_name of the sound indicator.
+     */
     public const string SOUND = "sound";
+    /**
+     * The code_name of the power indicator.
+     */
     public const string POWER = "power";
+    /**
+     * The code_name of the Bluetooth indicator.
+     */
     public const string BLUETOOTH = "bluetooth";
+    /**
+     * The code_name of the keyboard indicator.
+     */
     public const string KEYBOARD = "keyboard";
+    /**
+     * The code_name of the Night Light indicator.
+     */
     public const string NIGHT_LIGHT = "nightlight";
+    /**
+     * The code_name of the quick settings indicator.
+     */
     public const string QUICKSETTINGS = "quick-settings";
 
     /**
