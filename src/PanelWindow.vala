@@ -322,8 +322,6 @@ public class Wingpanel.PanelWindow : Gtk.Window {
 
         minimum_baseline = natural_baseline = -1;
 
-        var monitor_width = int.MAX;
-
         // Gala always puts the panel on the primary monitor, so size for that one. The monitor
         // the surface is currently on can be the wrong one (e.g. at startup), and a panel that is
         // too wide then overlaps both monitors and never corrects itself.
@@ -335,9 +333,14 @@ public class Wingpanel.PanelWindow : Gtk.Window {
             }
         }
 
-        if (monitor != null) {
-            monitor_width = monitor.geometry.width;
+        if (monitor == null) {
+            // No monitor, as between two remote sessions of a computer with no screen. Ask for what the contents need:
+            // a window int.MAX wide is more than the compositor can draw.
+            base.measure (orientation, for_size, out minimum, out natural, out minimum_baseline, out natural_baseline);
+            return;
         }
+
+        var monitor_width = monitor.geometry.width;
 
         if (!Services.DisplayConfig.is_logical_layout ()) {
             monitor_width /= get_scale_factor ();
